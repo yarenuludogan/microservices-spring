@@ -1,5 +1,8 @@
 spring:
   application:
     name: user-service
-server:
-  port: 8084    
+  config:
+    import: "configserver:"
+  cloud:
+    config:
+      uri: ${CONFIG_SERVER_URL:http://localhost:8888}

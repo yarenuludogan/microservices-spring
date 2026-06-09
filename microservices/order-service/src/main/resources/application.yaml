@@ -1,24 +1,8 @@
 spring:
   application:
     name: order-service
-  datasource:
-    url: jdbc:postgresql://localhost:5432/microservices-spring
-    username: admin
-    password: admin
-  jpa:
-    hibernate:
-      ddl-auto: update
-    open-in-view: false
-  kafka:
-    bootstrap-servers: localhost:9092
+  config:
+    import: "configserver:"
   cloud:
-    stream:
-      bindings:
-        orderCreatedEvent-out-0:
-          destination: order-created-topic
-      kafka:
-        binder:
-          brokers: localhost:9092
-
-server:
-  port: 8082
+    config:
+      uri: ${CONFIG_SERVER_URL:http://localhost:8888}

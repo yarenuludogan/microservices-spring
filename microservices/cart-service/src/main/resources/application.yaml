@@ -1,5 +1,8 @@
 spring:
   application:
     name: cart-service
-server:
-  port: 8081   
+  config:
+    import: "configserver:"
+  cloud:
+    config:
+      uri: ${CONFIG_SERVER_URL:http://localhost:8888}

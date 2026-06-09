@@ -18,13 +18,13 @@
     <name>microservices</name>
 
     <modules>
+        <module>config-server</module>
+        <module>eureka-server</module>
+        <module>gateway-server</module>
         <module>user-service</module>
         <module>product-service</module>
         <module>order-service</module>
         <module>cart-service</module>
-        <module>eureka-server</module>
-        <module>gateway-server</module>
-  
     </modules>
 
     <properties>
